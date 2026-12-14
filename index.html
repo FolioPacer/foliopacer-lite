@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="FolioPacer Lite is a free offline teleprompter with adjustable manual pace, click-to-restart and mirror mode.">
+  <title>FolioPacer Lite · Manual teleprompter</title>
+  <link rel="icon" type="image/svg+xml" href="brand/foliopacer-icon.svg">
+  <link rel="stylesheet" href="style.css?v=fp1">
+</head><body>
+<header class="mast">
+  <div class="brand"><img src="brand/foliopacer-lockup-light.svg" width="188" height="32" alt="FolioPacer"></div>
+  <span class="descriptor">Lite</span>
+  <button id="fullscreen" type="button"><span aria-hidden="true">⛶</span> Full screen</button>
+</header>
+<main>
+  <aside aria-label="Script and reading settings">
+    <h1>Your script, <em>at your pace.</em></h1>
+    <label class="section" for="script">Script editor</label>
+    <textarea id="script" spellcheck="false" aria-label="Your script"></textarea>
+    <div class="scriptmeta"><span id="wordcount"></span><label class="upload">Import .txt<input id="import" type="file" accept=".txt,text/plain"></label></div>
+    <h2>Reading settings</h2>
+    <label class="control" for="size">Text size <output id="sizeval">46px</output></label>
+    <input id="size" type="range" min="26" max="76" value="46">
+    <label class="control" id="manualcontrol">Manual pace <output id="manualval">130 WPM</output><input id="manual" type="range" min="40" max="260" value="130"></label>
+    <label class="toggle"><input id="mirror" type="checkbox"> Mirror for a teleprompter rig</label>
+    <p class="help">Your text stays in this tab. Save a separate copy before closing.</p>
+  </aside>
+  <section class="stage" aria-label="Teleprompter">
+    <div class="stagehead"><div><span class="dot" id="dot"></span><span id="status" role="status">Ready when you are</span></div><button hidden id="leave">Exit full screen</button><span id="progress">0% READ</span></div>
+    <div class="viewport" id="viewport" tabindex="0" aria-label="Scrollable script. Left and Right move by word. Home and End select the first and last word. Space plays or pauses."><div class="guideline"></div><div class="textwrap" id="textwrap"><div id="words"></div></div><div class="fade top"></div><div class="fade bottom"></div></div>
+    <div class="feedback"><span id="heard">Click any word to pick up from there.</span><span><strong id="wpm">—</strong> WPM</span></div>
+    <footer><button id="reset" type="button" title="Return to beginning">↶ Reset</button><button id="start" type="button" class="primary">▶ Start reading</button><span class="shortcut"><kbd>Space</kbd> Play or pause</span></footer>
+    <p id="notice" role="alert" hidden></p>
+  </section>
+</main>
+<script src="reader.js"></script>
+</body></html>
+

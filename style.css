@@ -93,3 +93,58 @@ body.full .viewport { min-height: 110px; }
 @media (prefers-reduced-motion: no-preference) {
   .viewport { scroll-behavior: smooth; }
 }
+
+.howto {font-size:1rem;line-height:1.45;color:var(--quiet);margin:-10px 0 20px}
+.resources{display:grid;gap:.7rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.93rem}
+.resources a{color:var(--cue);text-underline-offset:.22em}
+@media(max-width:440px){.mast{padding-inline:14px}.brand img{width:min(43vw,165px);height:auto}#fullscreen{padding:.55rem .6rem;white-space:nowrap}}
+
+/* OBS custom browser dock. Keep controls visible while either panel scrolls. */
+body.dock { height: 100vh; min-height: 230px; display: grid; grid-template-rows: auto minmax(0,1fr); }
+.dock .mast, .dock main { margin: 0; max-width: none; min-width: 0; }
+.dock .mast { padding: 8px 12px; min-height: 0; gap: 9px; }
+.dock .brand img { width: clamp(88px,42vw,148px); height: auto; }
+.dock .descriptor { display: inline; font-size: 12px; padding-left: 9px; }
+.dock #dock-switch { margin-left: auto; color: var(--cue); padding: 6px 10px; }
+.dock main { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); padding: 0; align-items: stretch; }
+.dock aside, .dock .stage { grid-area: 1 / 1; min-height: 0; }
+.dock aside { padding: 12px 14px; overflow: auto; scrollbar-width: thin; }
+.dock aside h1, .dock .howto, .dock aside h2, .dock .feedback, .dock .shortcut { display: none; }
+.dock aside textarea { min-height: 86px; height: clamp(90px, 30vh, 200px); font-size: 14px; padding: 8px; line-height: 1.4; }
+.dock .section, .dock .control, .dock .toggle, .dock .resources, .dock .help, .dock .scriptmeta, .dock button { font-size: 13px; }
+.dock .toggle { margin-top: 10px; }
+.dock .help { margin-top: 13px; }
+.dock #notice { color: var(--cue); padding: 3px 0; }
+.dock .stage { display: grid; grid-template-rows: auto 2px minmax(0,1fr) auto auto; border: none; border-radius: 0; }
+.dock .stagehead { padding: 8px 14px; gap: 6px; flex-wrap: nowrap; border: none; line-height: 1.35; font-size: 13px; }
+.dock .stagehead > div { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dock #progress { font-size: 11px; }
+.dock #meter { background: var(--rule); overflow: hidden; }
+.dock #meter div { background: var(--cue); height: 100%; }
+.dock .dot.waiting { border-color: var(--cue); box-shadow: 0 0 0 3px #ffc87829; }
+.dock .dot.waiting + #status { color: var(--cue); }
+.dock .viewport { height: auto; min-height: 0; }
+.dock .viewport:focus-visible { outline-offset: -3px; }
+.dock .textwrap { padding: 30vh clamp(20px,6vw,50px) 85vh; }
+.dock #words { line-height: 1.4; font-weight: 510; }
+.dock .guideline::before { left: 7px; }
+.dock #dock-pace { display: flex; align-items: center; padding: 9px 12px 0; gap: 8px; border-top: 1px solid var(--rule); }
+.dock #dock-rate, .dock #remaining { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dock #dock-rate { font-weight: 600; min-width: 60px; text-align: center; }
+.dock #remaining { color: var(--quiet); margin-right: auto; }
+.dock #dock-pace button { padding: 2px; width: 30px; height: 28px; font-size: 18px; line-height: 1; }
+.dock footer { border: none; gap: 8px; flex-wrap: nowrap; padding: 9px 12px 12px; }
+.dock footer button { padding: 9px; height: 37px; }
+.dock footer .primary { flex: 1; }
+@media (max-width: 275px) {
+  .dock .descriptor, .dock #remaining { display: none; }
+  .dock #dock-pace { justify-content: space-between; }
+  .dock #dock-switch { padding-inline: 5px; }
+  .dock .mast { gap: 3px; }
+}
+@media (max-height: 335px) {
+  .dock #dock-pace { display: none; }
+  .dock .stage { grid-template-rows: auto 2px minmax(0,1fr) auto; }
+  .dock .mast, .dock .stagehead, .dock footer { padding-block: 5px; }
+  .dock footer { border-top: 1px solid var(--rule); }
+}

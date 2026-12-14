@@ -3,18 +3,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101923">
-  <meta name="description" content="FolioPacer Lite is a free offline teleprompter with adjustable manual pace, click-to-restart and mirror mode.">
-  <title>FolioPacer Lite · Manual teleprompter</title>
+  <meta name="description" content="FolioPacer Lite is a free offline teleprompter with adjustable manual pace, click-to-restart and mirror mode. Open the compact view in an OBS browser dock.">
+  <title>FolioPacer Lite · Offline teleprompter</title>
   <link rel="icon" type="image/svg+xml" href="brand/foliopacer-icon.svg">
-  <link rel="stylesheet" href="style.css?v=fp1">
+  <link rel="stylesheet" href="style.css?v=fp3">
 </head><body>
 <header class="mast">
-  <div class="brand"><img src="brand/foliopacer-lockup-light.svg" width="188" height="32" alt="FolioPacer"></div>
+  <a class="brand" href="https://shop.foliopacer.com/" target="_blank" rel="noopener" aria-label="FolioPacer Pro, opens in a new tab"><img src="brand/foliopacer-lockup-light.svg" width="188" height="32" alt="FolioPacer"></a>
   <span class="descriptor">Lite</span>
+  <button id="dock-switch" type="button" aria-controls="settings" aria-expanded="false" hidden>Edit script</button>
   <button id="fullscreen" type="button"><span aria-hidden="true">⛶</span> Full screen</button>
 </header>
 <main>
-  <aside aria-label="Script and reading settings">
+  <aside id="settings" aria-label="Script and reading settings">
     <h1>Your script, <em>at your pace.</em></h1>
     <label class="section" for="script">Script editor</label>
     <textarea id="script" spellcheck="false" aria-label="Your script"></textarea>
@@ -24,16 +25,24 @@
     <input id="size" type="range" min="26" max="76" value="46">
     <label class="control" id="manualcontrol">Manual pace <output id="manualval">130 WPM</output><input id="manual" type="range" min="40" max="260" value="130"></label>
     <label class="toggle"><input id="mirror" type="checkbox"> Mirror for a teleprompter rig</label>
+    <label class="toggle" id="lead-setting" hidden><input id="count-in" type="checkbox" checked> Count down for 3 seconds</label>
     <p class="help">Your text stays in this tab. Save a separate copy before closing.</p>
+  <nav class="resources" aria-label="Reader resources"><a href="?dock=1" id="open-dock" target="_blank" rel="noopener">Open the compact OBS reader</a><a href="https://shop.foliopacer.com/teleprompter-setup/" target="_blank" rel="noopener">Practice with the setup guide</a><a href="https://shop.foliopacer.com/obs/" target="_blank" rel="noopener">Voice following in Pro for Windows</a><a href="https://shop.foliopacer.com/privacy" target="_blank" rel="noopener">Privacy</a></nav>
   </aside>
   <section class="stage" aria-label="Teleprompter">
     <div class="stagehead"><div><span class="dot" id="dot"></span><span id="status" role="status">Ready when you are</span></div><button hidden id="leave">Exit full screen</button><span id="progress">0% READ</span></div>
+    <div hidden id="meter"><div></div></div>
     <div class="viewport" id="viewport" tabindex="0" aria-label="Scrollable script. Left and Right move by word. Home and End select the first and last word. Space plays or pauses."><div class="guideline"></div><div class="textwrap" id="textwrap"><div id="words"></div></div><div class="fade top"></div><div class="fade bottom"></div></div>
+    <div id="dock-pace" hidden>
+      <span id="remaining" title="Remaining time at the current speed"></span>
+      <button id="slower" type="button" aria-label="Slow down by 5 words per minute">−</button>
+      <span id="dock-rate" aria-live="polite"></span>
+      <button id="faster" type="button" aria-label="Speed up by 5 words per minute">+</button>
+    </div>
     <div class="feedback"><span id="heard">Click any word to pick up from there.</span><span><strong id="wpm">—</strong> WPM</span></div>
-    <footer><button id="reset" type="button" title="Return to beginning">↶ Reset</button><button id="start" type="button" class="primary">▶ Start reading</button><span class="shortcut"><kbd>Space</kbd> Play or pause</span></footer>
+    <footer><button id="reset" type="button" title="Return to beginning">Reset</button><button id="start" type="button" class="primary">Start reading</button><span class="shortcut"><kbd>Space</kbd> Play or pause</span></footer>
     <p id="notice" role="alert" hidden></p>
   </section>
 </main>
-<script src="reader.js"></script>
+<script src="reader.js?v=fp3"></script>
 </body></html>
-

@@ -1,10 +1,20 @@
-# FolioPacer Lite
+# FolioPacer Lite 1.2
 
-**A free offline teleprompter for Chrome and Edge.** Rehearse a tutorial, devlog or talk at a steady pace. The gold cue follows the speed you choose. Click a word to set up another take.
+**Free offline teleprompter for Chrome, Edge and OBS Studio.** Rehearse a tutorial, devlog or talk with an adjustable reading speed. Choose a light or dark background, or follow your system appearance. Click a word to set up another take.
 
 ![FolioPacer Lite showing a script, a gold cue on the first word and manual pace set to 130 words per minute](preview.png)
 
 [Open Lite in your browser](https://shop.foliopacer.com/lite/) · [Compact reader](https://shop.foliopacer.com/lite/?dock=1) · [Download the offline ZIP](https://shop.foliopacer.com/FolioPacer-Lite.zip) · [Privacy](https://shop.foliopacer.com/privacy)
+
+## Pick a reading theme
+
+Choose **Dark**, **Light** or **Follow system** at the top of the reader. The OBS dock and full screen have a compact appearance menu. You can switch while reading without losing your place.
+
+- **Dark** starts with warm text and a gold cue on navy.
+- **Light** uses dark text and an underlined amber cue on warm white.
+- **Follow system** tracks your device’s light or dark preference when supported.
+
+Lite remembers only this preference locally when browser storage is available. An offline file, a web tab and an OBS dock may have separate storage. Choose again if your preference does not carry over. Save scripts separately.
 
 ## Try a first take
 
@@ -40,6 +50,5 @@ Switching tabs pauses playback. Lite works offline without a microphone or accou
 ## Need the cue to follow your voice?
 
 [FolioPacer Pro for Windows](https://shop.foliopacer.com/obs/) adds English voice following and hands-free pauses for asides. Pro costs $19 once for one user. On-device voice follow needs microphone access and an initial English model download. Manual pacing is free here in Lite. [Compare editions at the shop](https://shop.foliopacer.com/).
-
 
 [Try the 12-word pause test](https://shop.foliopacer.com/voice-demo/). Pause after “empty” and watch the cue wait. Play the silent example or try the fixed English script with your browser’s speech service. Your Lite script stays in its own tab.

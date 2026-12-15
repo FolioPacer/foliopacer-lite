@@ -3,14 +3,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101923">
-  <meta name="description" content="FolioPacer Lite is a free offline teleprompter with adjustable manual pace, click-to-restart and mirror mode. Open the compact view in an OBS browser dock.">
-  <title>FolioPacer Lite · Offline teleprompter</title>
+  <meta name="description" content="Read scripts offline in Chrome or Edge, or use the free OBS dock. Choose Dark, Light or Follow system, set 40–260 WPM and click any word to retake a line.">
+  <title>FolioPacer Lite 1.2 · Free offline teleprompter for OBS</title>
   <link rel="icon" type="image/svg+xml" href="brand/foliopacer-icon.svg">
-  <link rel="stylesheet" href="style.css?v=fp3">
+  <script src="reader.js?v=1.2.0"></script>
+  <link rel="stylesheet" href="style.css?v=1.2.0">
+<style>.dock .pause-invite{display:none}</style>
 </head><body>
 <header class="mast">
-  <a class="brand" href="https://shop.foliopacer.com/" target="_blank" rel="noopener" aria-label="FolioPacer Pro, opens in a new tab"><img src="brand/foliopacer-lockup-light.svg" width="188" height="32" alt="FolioPacer"></a>
+  <a class="brand" href="https://shop.foliopacer.com/" target="_blank" rel="noopener" aria-label="FolioPacer shop, opens in a new tab"><img src="brand/foliopacer-lockup-light.svg" width="188" height="32" alt="FolioPacer"></a>
   <span class="descriptor">Lite</span>
+  <fieldset class="appearance" aria-label="Appearance">
+<label><input type="radio" name="appearance" autocomplete="off" value="dark" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>Dark</span></label>
+<label><input type="radio" name="appearance" autocomplete="off" value="light"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg>Light</span></label>
+<label><input type="radio" name="appearance" autocomplete="off" value="system"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/></svg>Follow system</span></label></fieldset>
+  <select class="appearance-menu" name="appearance" id="theme-dock" aria-label="Appearance" title="Appearance" autocomplete="off"><option value="dark">Dark</option><option value="light">Light</option><option value="system">Follow system</option></select>
   <button id="dock-switch" type="button" aria-controls="settings" aria-expanded="false" hidden>Edit script</button>
   <button id="fullscreen" type="button"><span aria-hidden="true">⛶</span> Full screen</button>
 </header>
@@ -26,11 +33,11 @@
     <label class="control" id="manualcontrol">Manual pace <output id="manualval">130 WPM</output><input id="manual" type="range" min="40" max="260" value="130"></label>
     <label class="toggle"><input id="mirror" type="checkbox"> Mirror for a teleprompter rig</label>
     <label class="toggle" id="lead-setting" hidden><input id="count-in" type="checkbox" checked> Count down for 3 seconds</label>
-    <p class="help">Your text stays in this tab. Save a separate copy before closing.</p>
-  <nav class="resources" aria-label="Reader resources"><a href="?dock=1" id="open-dock" target="_blank" rel="noopener">Open the compact OBS reader</a><a href="https://shop.foliopacer.com/teleprompter-setup/" target="_blank" rel="noopener">Practice with the setup guide</a><a href="https://shop.foliopacer.com/obs/" target="_blank" rel="noopener">Voice following in Pro for Windows</a><a href="https://shop.foliopacer.com/privacy" target="_blank" rel="noopener">Privacy</a></nav>
+    <p class="help">Only the appearance preference is saved when your browser allows it. Save your script separately before closing.</p>
+  <nav class="resources" aria-label="Reader resources"><a href="?dock=1" id="open-dock" target="_blank" rel="noopener">Open the compact OBS reader</a><a href="https://shop.foliopacer.com/teleprompter-setup/" target="_blank" rel="noopener">Practice with the setup guide</a><a href="https://shop.foliopacer.com/obs/" target="_blank" rel="noopener">Voice following in Pro for Windows</a><span class="pause-invite"><a href="https://shop.foliopacer.com/voice-demo/?ref=voice-lite" target="_blank" rel="noopener">Try the 12-word pause test online</a></span><a href="https://shop.foliopacer.com/privacy" target="_blank" rel="noopener">Privacy</a></nav>
   </aside>
   <section class="stage" aria-label="Teleprompter">
-    <div class="stagehead"><div><span class="dot" id="dot"></span><span id="status" role="status">Ready when you are</span></div><button hidden id="leave">Exit full screen</button><span id="progress">0% READ</span></div>
+    <div class="stagehead"><div><span class="dot" id="dot"></span><span id="status" role="status">Ready when you are</span></div><select class="appearance-menu" name="appearance" id="theme-full" aria-label="Appearance" title="Appearance" autocomplete="off"><option value="dark">Dark</option><option value="light">Light</option><option value="system">Follow system</option></select><button hidden id="leave">Exit full screen</button><span id="progress">0% READ</span></div>
     <div hidden id="meter"><div></div></div>
     <div class="viewport" id="viewport" tabindex="0" aria-label="Scrollable script. Left and Right move by word. Home and End select the first and last word. Space plays or pauses."><div class="guideline"></div><div class="textwrap" id="textwrap"><div id="words"></div></div><div class="fade top"></div><div class="fade bottom"></div></div>
     <div id="dock-pace" hidden>
@@ -44,5 +51,5 @@
     <p id="notice" role="alert" hidden></p>
   </section>
 </main>
-<script src="reader.js?v=fp3"></script>
+
 </body></html>

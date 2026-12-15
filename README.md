@@ -40,3 +40,6 @@ Switching tabs pauses playback. Lite works offline without a microphone or accou
 ## Need the cue to follow your voice?
 
 [FolioPacer Pro for Windows](https://shop.foliopacer.com/obs/) adds English voice following and hands-free pauses for asides. Pro costs $19 once for one user. On-device voice follow needs microphone access and an initial English model download. Manual pacing is free here in Lite. [Compare editions at the shop](https://shop.foliopacer.com/).
+
+
+[Try the 12-word pause test](https://shop.foliopacer.com/voice-demo/). Pause after “empty” and watch the cue wait. Play the silent example or try the fixed English script with your browser’s speech service. Your Lite script stays in its own tab.
